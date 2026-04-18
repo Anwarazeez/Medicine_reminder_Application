@@ -10,7 +10,7 @@ import { useNavigation } from 'expo-router';
 import DrawerButton from "@/components/DrawerButton";
 import useMedicineStore from "@/store/medicineStore";
 import { useContext, useState } from "react";
-import { ThemeContext } from "../../_layout"; // make sure path is correct
+import { ThemeContext } from "../../../context/ThemeContext"; // make sure path is correct
 import NotificationModal from "@/components/NotificationModal";
 
 const Home = () => {
@@ -99,7 +99,7 @@ const Home = () => {
         <QuickActionCard
           iconName={'add-circle-outline'}
           text={`Add\nMedication`}
-          route={'/(drawer)/addmedication'}
+          route={'/(drawer)/addMedication'}
           iconBg="bg-blue-500"
           darkMode={isDark} // pass dark mode prop
         />

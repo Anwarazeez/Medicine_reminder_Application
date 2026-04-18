@@ -2,7 +2,7 @@ import CircularProgress from 'react-native-circular-progress-indicator';
 import { View } from 'react-native';
 import { useContext } from 'react';
 import PropTypes from 'prop-types';
-import { ThemeContext } from '../app/_layout'; // your ThemeContext
+import { ThemeContext } from '../context/ThemeContext'; // your ThemeContext
 import { MEDICINE_CONSTANTS, THEME_COLORS } from '../constants/medicine';
 
 /**

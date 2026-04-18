@@ -3,7 +3,7 @@ import { useContext } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import CalenderComponent from '@/components/CalenderComponent';
-import { ThemeContext } from "../../_layout";// ensure correct path
+import { ThemeContext } from "../../../context/ThemeContext";// ensure correct path
 
 const Calendar = () => {
   const { isDark } = useContext(ThemeContext);

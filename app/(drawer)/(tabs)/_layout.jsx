@@ -5,7 +5,7 @@ import { StatusBar } from 'expo-status-bar';
 import { View } from 'react-native';
 import TabBar from '../../../components/TabBar';
 import { useContext } from 'react';
-import { ThemeContext } from '../../_layout'; // adjust path if needed
+import { ThemeContext } from '../../../context/ThemeContext'; // adjust path if needed
 
 const TabsLayout = () => {
   const { isDark } = useContext(ThemeContext);

@@ -1,20 +1,17 @@
-import { useClerk } from '@clerk/clerk-expo';
+// import { useClerk } from '@clerk/clerk-expo';
 import * as Linking from 'expo-linking';
-import { Text, TouchableOpacity } from 'react-native';
+import { Text, TouchableOpacity, Alert } from 'react-native';
 import { useContext } from 'react';
-import { ThemeContext } from '../app/_layout';  // your global theme
+import { ThemeContext } from '../context/ThemeContext';  // your global theme
 
 export const SignOutButton = () => {
-    const { signOut } = useClerk();
+    // Temporarily disabled Clerk authentication for build
+    // const { signOut } = useClerk();
     const { isDark } = useContext(ThemeContext); // use global theme
 
     const handleSignOut = async () => {
-        try {
-            await signOut();
-            Linking.openURL(Linking.createURL('/(auth)/sign-in'));
-        } catch (err) {
-            console.error('Sign out error:', err);
-        }
+        // Temporarily just show alert
+        Alert.alert('Authentication Temporarily Disabled', 'Sign out functionality disabled for build');
     };
 
     return (

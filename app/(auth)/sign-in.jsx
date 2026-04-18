@@ -1,4 +1,4 @@
-import { useSignIn, useOAuth } from '@clerk/clerk-expo'
+// import { useSignIn, useOAuth } from '@clerk/clerk-expo'
 import { useRouter } from 'expo-router'
 import { Text, TextInput, TouchableOpacity, View, KeyboardAvoidingView, Platform, ScrollView, Alert } from 'react-native'
 import React from 'react'
@@ -6,14 +6,15 @@ import { Image } from 'expo-image'
 import { COLORS } from "@/constants/color";
 import { Ionicons } from '@expo/vector-icons'
 import { Button } from 'react-native-paper';
-import * as WebBrowser from 'expo-web-browser'
+// import * as WebBrowser from 'expo-web-browser'
 
 // Complete the OAuth flow
-WebBrowser.maybeCompleteAuthSession()
+// WebBrowser.maybeCompleteAuthSession()
 
 export default function SignInScreen() {
-  const { signIn, setActive, isLoaded } = useSignIn()
-  const { startOAuthFlow } = useOAuth({ strategy: 'oauth_google' })
+  // Temporarily disabled Clerk authentication for build
+  // const { signIn, setActive, isLoaded } = useSignIn()
+  // const { startOAuthFlow } = useOAuth({ strategy: 'oauth_google' })
   const router = useRouter()
 
   const [emailAddress, setEmailAddress] = React.useState('')
@@ -23,49 +24,25 @@ export default function SignInScreen() {
 
   // Handle the submission of the sign-in form
   const onSignInPress = async () => {
-    if (!emailAddress || !password) {
-      Alert.alert('Email and password are required')
-      return
-    }
-    if (!isLoaded) return
-    setLoading(true)
-
-    // Start the sign-in process using the email and password provided
-    try {
-      const signInAttempt = await signIn.create({
-        identifier: emailAddress,
-        password,
-      })
-      if (signInAttempt.status === 'complete') {
-        await setActive({ session: signInAttempt.createdSessionId })
-      } else {
-        console.error(JSON.stringify(signInAttempt, null, 2))
-      }
-    } catch (err) {
-      console.error(JSON.stringify(err, null, 2))
-    } finally {
-      setLoading(false);
-    }
+    // Temporarily just navigate to home
+    Alert.alert('Authentication Temporarily Disabled', 'Proceeding to app...')
+    router.replace('/(drawer)/(tabs)')
   }
 
   // Handle Google OAuth sign-in
   const onGoogleSignIn = React.useCallback(async () => {
     try {
       setLoading(true)
-      const { createdSessionId, setActive } = await startOAuthFlow()
-
-      if (createdSessionId) {
-        setActive({ session: createdSessionId })
-      } else {
-        // Use signIn or signUp for next steps such as MFA
-      }
+      // OAuth temporarily disabled - just navigate to app
+      Alert.alert('OAuth Temporarily Disabled', 'Proceeding to app...')
+      router.replace('/(drawer)/(tabs)')
     } catch (err) {
       console.error('OAuth error', err)
       Alert.alert('Sign in failed', 'Please try again')
     } finally {
       setLoading(false)
     }
-  }, [startOAuthFlow])
+  }, [])
 
   return (
     <View className="flex-1 pt-8 " style={{ backgroundColor: COLORS.background }}>
@@ -165,17 +142,6 @@ export default function SignInScreen() {
                 </Text>
               </TouchableOpacity>
             </View>
-            <TouchableOpacity
-
-              onPress={() => router.push("/(auth)/sign-up")}
-            >
-              <Text
-                className=" font-spaceRegular text-center text-md"
-              >
-                Don&apos;t have an account? <Text style={{ color: COLORS.primary, padding: 2 }}>Sign up
-                </Text>
-              </Text>
-            </TouchableOpacity>
 
           </View>
         </ScrollView>

@@ -7,7 +7,6 @@
     "icon": "./assets/images/icon.png",
     "scheme": "test",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
     "ios": {
       "supportsTablet": true
     },
@@ -19,8 +18,11 @@
       "edgeToEdgeEnabled": true,
       "permissions": [
         "android.permission.POST_NOTIFICATIONS",
+        "android.permission.SCHEDULE_EXACT_ALARM",
+        "android.permission.POST_NOTIFICATIONS",
         "android.permission.SCHEDULE_EXACT_ALARM"
-      ]
+      ],
+      "package": "com.anonymous.RemindRx"
     },
     "web": {
       "bundler": "metro",
@@ -47,10 +49,20 @@
             "./assets/notification.wav"
           ]
         }
-      ]
+      ],
+      "@react-native-community/datetimepicker",
+      "expo-secure-store",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "78e38127-8a7b-4cb0-9d5e-51d431444513"
+      }
+    },
+    "owner": "44111033"
   }
 }

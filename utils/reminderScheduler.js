@@ -17,14 +17,12 @@ export async function scheduleReminder(reminderTime) {
     throw new Error('Cannot schedule reminder in the past');
   }
 
-  const trigger = reminderTime.getTime() - now.getTime();
-
   await scheduleNotification({
     content: {
       title: 'Medicine Reminder 💊',
       body: 'It’s time to take your medicine!',
     },
-    trigger: { seconds: trigger / 1000 },
+    trigger: { type: 'date', date: reminderTime },
   });
 
   return { status: 'scheduled' };

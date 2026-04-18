@@ -82,9 +82,10 @@ export async function scheduleMedicineNotifications(medicine) {
     }
 
     const notificationIds = [];
-    const startDate = new Date(medicine.startDate);
+    const [year, month, day] = medicine.startDate.split('-').map(Number);
+    const startDate = new Date(year, month - 1, day);
     const today = new Date();
-    
+
     // Ensure start date is not in the past
     if (startDate < today) {
       startDate.setTime(today.getTime());
@@ -113,8 +114,6 @@ export async function scheduleMedicineNotifications(medicine) {
         
         // Only schedule if the notification time is in the future
         if (notificationDate > now) {
-          const trigger = notificationDate.getTime() - now.getTime();
-          
           const id = await Notifications.scheduleNotificationAsync({
             content: {
               title: '💊 Medicine Reminder',
@@ -129,7 +128,8 @@ export async function scheduleMedicineNotifications(medicine) {
               priority: Notifications.AndroidNotificationPriority.HIGH,
             },
             trigger: {
-              seconds: Math.floor(trigger / 1000),
+              type: Notifications.SchedulableTriggerInputTypes.DATE,
+              date: notificationDate,
             },
           });
 

@@ -1,25 +1,21 @@
 // app/components/CustomDrawerContent.js
 import { DrawerContentScrollView, DrawerItem } from '@react-navigation/drawer';
 import { View, Text } from 'react-native';
-import { useAuth, useUser } from '@clerk/clerk-expo';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { COLORS } from '../constants/color';
 import { Image } from 'expo-image';
 import { Button } from 'react-native-paper';
 import { useContext } from 'react';
-import { ThemeContext } from '../app/_layout'; 
+import { ThemeContext } from '../context/ThemeContext';
  // ✅ import context from Layout
 
 export default function CustomDrawerContent(props) {
   const { isDark, toggleTheme } = useContext(ThemeContext); // ✅ consume context
-  const { signOut } = useAuth();
-  const { user } = useUser();
   const router = useRouter();
 
   const handleLogout = () => {
-    signOut();
-    router.replace('/(auth)/sign-in');
+    router.replace('/');
   };
 
   const activeRoute = props.state.routeNames[props.state.index];
@@ -46,28 +42,13 @@ export default function CustomDrawerContent(props) {
         </Text>
       </View>
 
-      {user && (
-        <View className="flex-1 items-center justify-center mb-4">
-          <Image
-            source={{ uri: user.imageUrl || 'https://via.placeholder.com/150' }}
-            style={{ width: 50, height: 50, borderRadius: 25, margin: 10 }}
-            contentFit="cover"
-          />
-          <Text style={{ color: textColor, fontFamily: 'SpaceGrotesk-Medium', fontSize: 18 }}>
-            Hello {user.fullName || 'Guest'}
-          </Text>
-          <Text
-            style={{
-              color: secondaryTextColor,
-              fontFamily: 'SpaceGrotesk-Medium',
-              fontSize: 16,
-              marginTop: 4,
-            }}
-          >
-            {user.fullName || user.emailAddresses[0]?.emailAddress}
-          </Text>
-        </View>
-      )}
+      <View className="flex-1 items-center justify-center mb-4">
+        <Text
+          style={{ color: textColor, fontFamily: 'SpaceGrotesk-Medium', fontSize: 18 }}
+        >
+          Hello Guest
+        </Text>
+      </View>
 
       {/* Drawer Items */}
       <DrawerItem

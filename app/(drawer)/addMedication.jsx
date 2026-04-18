@@ -9,8 +9,8 @@ import { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
 import { Switch } from 'react-native-paper'
 import { nanoid } from 'nanoid/non-secure'
 import useMedicineStore from '@/store/medicineStore'
-import { ThemeContext } from '../_layout' // import your ThemeContext
-import { scheduleMedicineNotifications } from '@/utils/notificationManager'
+import { ThemeContext } from '../../context/ThemeContext' // import your ThemeContext
+import { requestNotificationPermissions, scheduleMedicineNotifications } from '@/utils/notificationManager'
 import { Alert } from 'react-native'
 
 const MedicationScreen = () => {
@@ -58,6 +58,17 @@ const MedicationScreen = () => {
         if (!name.trim() || !dose.trim() || sliderValue <= 0 || time.length === 0) {
             Alert.alert("Missing Information", "Please fill out all required fields.");
             return;
+        }
+
+        if (isReminderSwitchOn) {
+            const hasPermission = await requestNotificationPermissions();
+            if (!hasPermission) {
+                Alert.alert(
+                    "Notification Permission Required",
+                    "Please enable notifications in your device settings to receive reminders."
+                );
+                return;
+            }
         }
 
         const newMedicine = {
@@ -230,8 +241,10 @@ const MedicationScreen = () => {
                         maximumValue={40}
                         minimumTrackTintColor="#ffffff"
                         maximumTrackTintColor="#17f455"
-                        onValueChange={setTempValue}
-                        onSlidingComplete={(val) => setSliderValue(Math.round(val))}
+                        onValueChange={(val) => {
+                            setTempValue(val);
+                            setSliderValue(Math.round(val));
+                        }}
                         style={{ height: 30, marginLeft: 12, marginRight: 12 }}
                     />
 
